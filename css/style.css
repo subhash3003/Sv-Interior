@@ -1,0 +1,139 @@
+/* ============================================================
+   S.V. Interiors - our own styles (added on top of Bootstrap)
+   ============================================================ */
+
+/* STEP 1: Colours in one place (taken from the visiting card: deep teal + gold).
+   Change a colour here and it changes everywhere. */
+:root {
+  --teal: #1f3b4d;
+  --teal-dark: #142836;
+  --gold: #d4a64a;
+  --gold-dark: #b98a2e;
+  --soft: #f5f1ea;
+  --text: #3a4750;
+}
+
+/* STEP 2: Basic page settings */
+html { scroll-behavior: smooth; }              /* smooth scrolling when clicking menu links */
+body { font-family: 'Poppins', sans-serif; color: var(--text); }
+h1, h2, h3, .navbar-brand { font-family: 'Playfair Display', serif; }
+section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu from covering titles */
+.section { padding: 80px 0; }
+.bg-soft { background: var(--soft); }
+.gold { color: var(--gold); }
+
+/* STEP 3: Buttons */
+.btn { border-radius: 50px; padding: 10px 26px; font-weight: 500; }
+.btn-gold { background: var(--gold); color: var(--teal-dark); border: 0; }
+.btn-gold:hover { background: var(--gold-dark); color: #fff; }
+.btn-whatsapp { background: #25d366; color: #fff; border: 0; }
+.btn-whatsapp:hover { background: #1ebe5b; color: #fff; }
+
+/* STEP 4: Navbar */
+.site-nav { background: var(--teal-dark); padding: 12px 0; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.navbar-brand { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  border: 2px solid var(--gold); color: var(--gold);
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.site-nav .nav-link { color: #e8edf0; font-size: .95rem; }
+.site-nav .nav-link:hover { color: var(--gold); }
+
+/* STEP 5: Hero (gradient background, no image needed) */
+.hero {
+  min-height: 100vh; padding: 120px 0 80px; color: #fff;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(212,166,74,.25), transparent 45%),
+    linear-gradient(135deg, var(--teal-dark), var(--teal));
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+.lead-text { font-size: 1.15rem; font-weight: 300; margin-bottom: 30px; max-width: 560px; }
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
+.eyebrow.dark { color: var(--gold-dark); }
+
+/* STEP 6: Section titles */
+.section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--teal); font-weight: 700; margin-bottom: 20px; }
+
+/* STEP 7: About */
+.about-visual {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-radius: 20px; min-height: 340px; color: var(--gold);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-bottom: 10px solid var(--gold); box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+.about-sv { font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 700; line-height: 1; }
+.about-tag { color: #fff; letter-spacing: 4px; text-transform: uppercase; margin-top: 10px; }
+.tick-list { list-style: none; padding: 0; margin-top: 20px; }
+.tick-list li { padding-left: 30px; margin-bottom: 10px; position: relative; }
+.tick-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
+
+/* STEP 8: Service cards */
+.service-card {
+  background: #fff; border-radius: 16px; padding: 35px 28px; height: 100%;
+  border-top: 4px solid var(--gold); box-shadow: 0 6px 20px rgba(0,0,0,.07);
+  transition: transform .3s, box-shadow .3s;
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+.service-card .icon { font-size: 2.4rem; margin-bottom: 12px; }
+.service-card h3 { font-size: 1.35rem; color: var(--teal); }
+.service-card p { margin-bottom: 0; font-size: .95rem; }
+
+/* STEP 9: Process steps */
+.step .num {
+  width: 60px; height: 60px; border-radius: 50%; margin-bottom: 15px;
+  background: var(--teal); color: var(--gold); font-size: 1.5rem; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.step h3 { font-size: 1.2rem; color: var(--teal); }
+.step p { font-size: .93rem; }
+
+/* STEP 10: Gallery tiles */
+.tile {
+  height: 220px; border-radius: 14px; display: flex; align-items: flex-end; padding: 16px;
+  color: #fff; font-weight: 500; overflow: hidden; transition: transform .3s;
+}
+.tile:hover { transform: scale(1.03); }
+.tile span { background: rgba(0,0,0,.45); padding: 4px 14px; border-radius: 50px; font-size: .9rem; }
+.t1 { background: linear-gradient(135deg, #6b4a2f, #a9794a); }
+.t2 { background: linear-gradient(135deg, #1f3b4d, #4a7189); }
+.t3 { background: linear-gradient(135deg, #3f4a3a, #7d8c6e); }
+.t4 { background: linear-gradient(135deg, #5a3d52, #9a6f8d); }
+.t5 { background: linear-gradient(135deg, #8a6a28, #d4a64a); }
+.t6 { background: linear-gradient(135deg, #2d3e4a, #6a7f8c); }
+@media (min-width: 992px) { .tile { height: 260px; } }
+
+/* STEP 11: Call-to-action band */
+.cta { padding: 70px 0; color: #fff; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
+.cta h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.cta p { font-weight: 300; margin-bottom: 25px; }
+
+/* STEP 12: Contact */
+.contact-box { background: var(--teal); color: #fff; border-radius: 16px; padding: 35px; height: 100%; }
+.contact-box h3 { color: var(--gold); font-size: 1.7rem; margin-bottom: 4px; }
+.contact-box .label { color: var(--gold); font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2px; }
+.contact-box a { color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 500; }
+.contact-box a:hover { color: var(--gold); }
+.map-wrap { border-radius: 16px; overflow: hidden; height: 100%; min-height: 320px; box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+.map-wrap iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+
+/* STEP 13: Footer */
+.site-footer { background: var(--teal-dark); color: #cfd8de; padding: 30px 0; }
+.site-footer a { color: var(--gold); text-decoration: none; }
+
+/* STEP 14: Floating WhatsApp button */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 1000;
+  width: 56px; height: 56px; border-radius: 50%; background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: transform .3s;
+}
+.wa-float:hover { transform: scale(1.1); }
+
+/* STEP 15: Small-screen tweaks (phones) */
+@media (max-width: 575px) {
+  .section { padding: 55px 0; }
+  .hero { text-align: center; }
+  .hero .d-flex { justify-content: center; }
+  .lead-text { margin-left: auto; margin-right: auto; }
+}
