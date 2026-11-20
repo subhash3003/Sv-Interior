@@ -29,6 +29,17 @@ section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu fro
 .btn-whatsapp { background: #25d366; color: #fff; border: 0; }
 .btn-whatsapp:hover { background: #1ebe5b; color: #fff; }
 
+.btn-outline-gold { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 8px 24px; }
+.btn-outline-gold:hover { background: var(--gold); color: var(--teal-dark); }
+
+/* Get Quote pop-up */
+.quote-modal { border: 0; border-radius: 16px; overflow: hidden; }
+.quote-modal .modal-header { background: var(--teal); color: #fff; border: 0; }
+.quote-modal .modal-title { font-family: 'Playfair Display', serif; color: var(--gold); }
+.quote-modal .form-label { font-size: .85rem; font-weight: 500; color: var(--teal); margin-bottom: 4px; }
+.quote-modal .form-control:focus, .quote-modal .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(212,166,74,.25); }
+.quote-modal .modal-footer { border: 0; padding-top: 0; }
+
 /* STEP 4: Navbar */
 .site-nav { background: var(--teal-dark); padding: 12px 0; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
 .navbar-brand { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
@@ -39,13 +50,25 @@ section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu fro
 }
 .site-nav .nav-link { color: #e8edf0; font-size: .95rem; }
 .site-nav .nav-link:hover { color: var(--gold); }
+.site-nav .btn { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1199px) {  /* small laptops: tighten the menu so everything fits on one line */
+  .site-nav .nav-link { padding-left: .4rem; padding-right: .4rem; font-size: .88rem; }
+  .site-nav .btn { padding: 8px 14px; font-size: .9rem; }
+}
 
 /* STEP 5: Hero (gradient background, no image needed) */
 .hero {
-  min-height: 100vh; padding: 120px 0 80px; color: #fff;
+  min-height: 100vh; padding: 120px 0 80px; color: var(--teal);
+  /* a soft white layer on top of the photo keeps the text easy to read and the photo bright */
   background:
-    radial-gradient(circle at 80% 20%, rgba(212,166,74,.25), transparent 45%),
-    linear-gradient(135deg, var(--teal-dark), var(--teal));
+    linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 100%),
+    url('../images/bedroom.jpg') center / cover no-repeat;
+}
+.hero .eyebrow { color: #946b1c; }
+@media (max-width: 767px) {            /* on phones the text covers the full width, so use an even white layer */
+  .hero { background:
+    linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.8)),
+    url('../images/bedroom.jpg') center / cover no-repeat; }
 }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
 .lead-text { font-size: 1.15rem; font-weight: 300; margin-bottom: 30px; max-width: 560px; }
@@ -95,12 +118,14 @@ section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu fro
 }
 .tile:hover { transform: scale(1.03); }
 .tile span { background: rgba(0,0,0,.45); padding: 4px 14px; border-radius: 50px; font-size: .9rem; }
-.t1 { background: linear-gradient(135deg, #6b4a2f, #a9794a); }
-.t2 { background: linear-gradient(135deg, #1f3b4d, #4a7189); }
-.t3 { background: linear-gradient(135deg, #3f4a3a, #7d8c6e); }
-.t4 { background: linear-gradient(135deg, #5a3d52, #9a6f8d); }
-.t5 { background: linear-gradient(135deg, #8a6a28, #d4a64a); }
-.t6 { background: linear-gradient(135deg, #2d3e4a, #6a7f8c); }
+/* each tile shows one photo from the images/ folder */
+.tile { background-size: cover; background-position: center; }
+.t1 { background-image: url('../images/bedroom.jpg'); }
+.t2 { background-image: url('../images/living-room.jpg'); }
+.t3 { background-image: url('../images/kitchen-cabinets.jpg'); }
+.t4 { background-image: url('../images/modular-kitchen.jpg'); }
+.t5 { background-image: url('../images/wooden-furniture.jpg'); }
+.t6 { background-image: url('../images/decoration.jpg'); }
 @media (min-width: 992px) { .tile { height: 260px; } }
 
 /* STEP 11: Call-to-action band */
