@@ -8,10 +8,10 @@
   <title>S.V. Interiors | Wardrobes, Kitchens, Wall Panelling &amp; Designer Ceilings in Nagaram, Hyderabad</title>
   <meta name="description" content="S.V. Interiors - interior decorators in Nagaram, Keesara, Hyderabad. Wardrobes, wall panelling, kitchen cabinets, partitions and designer ceilings. Call 9948077546.">
 
-  <!-- Google Fonts: Playfair Display (headings) + Poppins (text) -->
+  <!-- Google Fonts: Cormorant Garamond (headings) + Jost (all other text). Set once in css/style.css (--font-head / --font-body). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Bootstrap 5 CSS: gives us the ready-made grid, navbar, buttons and cards -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -22,46 +22,59 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<!-- data-bs-spy: Bootstrap ScrollSpy highlights the menu link of the section you are viewing -->
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-root-margin="0px 0px -45%">
 
   <!-- ================= STEP 2: NAVBAR (top menu) ================= -->
-  <nav class="navbar navbar-expand-lg fixed-top navbar-dark site-nav">
+  <!-- Transparent over the hero photo, turns solid white when you scroll (pure CSS, see STEP 4 in css/style.css) -->
+  <nav class="navbar navbar-expand-lg fixed-top site-nav">
     <div class="container">
       <a class="navbar-brand" href="#home">
         <span class="logo-mark">SV</span> S.V. <span class="gold">Interiors</span>
       </a>
       <!-- The 3-line button that appears on phones -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
-        <span class="navbar-toggler-icon"></span>
+        <i class="bi bi-list"></i>
       </button>
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <ul class="navbar-nav mx-lg-auto">
           <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
           <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><button type="button" class="btn btn-outline-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote</button></li>
-          <li class="nav-item ms-lg-1 mt-2 mt-lg-0"><a class="btn btn-gold" href="tel:+919948077546">Call Now</a></li>
         </ul>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote</button>
+          <a class="btn btn-gold" href="tel:+919948077546"><i class="bi bi-telephone me-1"></i> Call Now</a>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-- ================= STEP 3: HERO (big first section) ================= -->
-  <header id="home" class="hero d-flex align-items-center">
-    <div class="container">
+  <header id="home" class="hero">
+    <div class="container hero-content">
       <div class="row">
-        <div class="col-lg-8">
+        <div class="col-lg-6">
           <p class="eyebrow">Interior Decorators · Hyderabad</p>
-          <h1>Beautiful interiors, made to fit your home.</h1>
+          <h1>Beautiful interiors, <em>made to fit</em> your home.</h1>
           <p class="lead-text">Wardrobes, kitchen cabinets, wall panelling, partitions and designer ceilings, designed and built for your space.</p>
-          <ul class="hero-points">
-            <li><i class="bi bi-rulers"></i> Made to measure</li>
-            <li><i class="bi bi-gem"></i> Quality finishes</li>
-            <li><i class="bi bi-person-check"></i> Owner-supervised</li>
-          </ul>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#gallery" class="btn btn-gold btn-lg">Explore Our Work <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="#services" class="btn btn-outline-ink btn-lg">Our Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Strip of three promises at the bottom of the hero -->
+    <div class="hero-strip">
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-md-4"><div class="hs-item"><i class="bi bi-rulers"></i><div><strong>Made to Measure</strong><span>Designed for your exact space</span></div></div></div>
+          <div class="col-md-4"><div class="hs-item"><i class="bi bi-gem"></i><div><strong>Quality Finishes</strong><span>A wide range of materials</span></div></div></div>
+          <div class="col-md-4"><div class="hs-item"><i class="bi bi-person-check"></i><div><strong>Owner Supervised</strong><span>One point of contact, start to finish</span></div></div></div>
         </div>
       </div>
     </div>
@@ -70,12 +83,12 @@
   <!-- ================= STEP 4: ABOUT ================= -->
   <section id="about" class="section">
     <div class="container">
-      <div class="row align-items-center g-5">
+      <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
           <div class="about-visual">
             <img src="images/wall-panelling.jpg" alt="Living room with wooden wall panelling" class="about-main" loading="lazy">
             <img src="images/master-bedroom.jpg" alt="Bedroom interior" class="about-inset" loading="lazy">
-            <div class="about-badge"><span class="logo-mark">SV</span> Crafted in Hyderabad</div>
+            <div class="about-badge"><span class="logo-mark">SV</span><div><strong>S.V. Interiors</strong><small>Crafted in Hyderabad</small></div></div>
           </div>
         </div>
         <div class="col-lg-6">
@@ -97,52 +110,72 @@
   <!-- ================= STEP 5: SERVICES (cards) ================= -->
   <section id="services" class="section bg-soft">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="section-head">
         <p class="eyebrow dark">What We Do</p>
         <h2 class="section-title">Our Services</h2>
+        <p class="section-intro">From a single wardrobe to a complete home makeover, every piece is designed for your room and finished with care.</p>
       </div>
       <!-- Grid: 1 card per row on phones, 2 on tablets, 3 on laptops -->
       <div class="row g-4">
+        <!-- Each card: photo (zooms on hover) + icon + text + "Get Quote" link that opens the quote pop-up -->
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-door-closed"></i></div>
-            <h3>Wardrobes</h3>
-            <p>Sliding and hinged wardrobes with smart shelves, drawers and hanging space.</p>
+            <div class="sc-img"><img src="images/svc-wardrobe.jpg" alt="Wooden wardrobe" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-door-closed"></i></span>
+              <h3>Wardrobes</h3>
+              <p>Sliding and hinged wardrobes with smart shelves, drawers and hanging space.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-columns-gap"></i></div>
-            <h3>Wall Panelling</h3>
-            <p>Stylish panels for living rooms, bedrooms and TV units that add depth and warmth.</p>
+            <div class="sc-img"><img src="images/svc-panelling.jpg" alt="Bedroom with panelled feature wall" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-columns-gap"></i></span>
+              <h3>Wall Panelling</h3>
+              <p>Stylish panels for living rooms, bedrooms and TV units that add depth and warmth.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-cup-hot"></i></div>
-            <h3>Kitchen Cabinets</h3>
-            <p>Modular kitchen cabinets planned for easy cooking, storage and cleaning.</p>
+            <div class="sc-img"><img src="images/kitchen-cabinets.jpg" alt="Modular kitchen cabinets" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-cup-hot"></i></span>
+              <h3>Kitchen Cabinets</h3>
+              <p>Modular kitchen cabinets planned for easy cooking, storage and cleaning.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-layout-split"></i></div>
-            <h3>Partitions</h3>
-            <p>Divide rooms neatly with partitions that look good and use space well.</p>
+            <div class="sc-img"><img src="images/svc-partition.jpg" alt="Glass partition with black frame" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-layout-split"></i></span>
+              <h3>Partitions</h3>
+              <p>Divide rooms neatly with partitions that look good and use space well.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-lightbulb"></i></div>
-            <h3>Designer Ceilings</h3>
-            <p>Modern ceiling designs with lighting that give your rooms a finished look.</p>
+            <div class="sc-img"><img src="images/wooden-ceiling.jpg" alt="Room with wooden designer ceiling" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-lightbulb"></i></span>
+              <h3>Designer Ceilings</h3>
+              <p>Modern ceiling designs with lighting that give your rooms a finished look.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-4">
           <div class="service-card">
-            <div class="icon"><i class="bi bi-house-heart"></i></div>
-            <h3>Interior Decoration</h3>
-            <p>Complete decoration for homes and offices, and more. Ask us for your idea.</p>
+            <div class="sc-img"><img src="images/svc-decoration.jpg" alt="Decorated living room" loading="lazy"></div>
+            <div class="sc-body"><span class="icon"><i class="bi bi-house-heart"></i></span>
+              <h3>Interior Decoration</h3>
+              <p>Complete decoration for homes and offices, and more. Ask us for your idea.</p>
+              <button type="button" class="sc-link" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote <i class="bi bi-arrow-right"></i></button>
+            </div>
           </div>
         </div>
       </div>
@@ -152,22 +185,48 @@
   <!-- ================= STEP 6: PROCESS (4 steps) ================= -->
   <section id="process" class="section">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="section-head">
         <p class="eyebrow dark">How It Works</p>
         <h2 class="section-title">Simple 4-step process</h2>
+        <p class="section-intro">A clear, simple way of working, from your first call to the final handover.</p>
       </div>
-      <div class="row g-4 text-center">
+      <!-- Each step card: progress bar (--p = how far along), icon, step label, big outlined number, title, text -->
+      <div class="row g-4 steps">
         <div class="col-sm-6 col-lg-3">
-          <div class="step"><span class="num">1</span><h3>Contact Us</h3><p>Call or WhatsApp us and tell us what you need.</p></div>
+          <div class="step" style="--p: 25%">
+            <span class="bar"></span>
+            <div class="step-top"><span class="step-icon"><i class="bi bi-telephone"></i></span><span class="step-label">Step 01</span></div>
+            <h3>Contact Us</h3>
+            <p>Call or WhatsApp us and tell us what you need.</p>
+            <span class="big-num">01</span>
+          </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-          <div class="step"><span class="num">2</span><h3>Measure &amp; Plan</h3><p>We see your space, take measurements and suggest designs.</p></div>
+          <div class="step" style="--p: 50%">
+            <span class="bar"></span>
+            <div class="step-top"><span class="step-icon"><i class="bi bi-rulers"></i></span><span class="step-label">Step 02</span></div>
+            <h3>Measure &amp; Plan</h3>
+            <p>We see your space, take measurements and suggest designs.</p>
+            <span class="big-num">02</span>
+          </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-          <div class="step"><span class="num">3</span><h3>Make &amp; Fit</h3><p>Work is made to size and fitted neatly at your place.</p></div>
+          <div class="step" style="--p: 75%">
+            <span class="bar"></span>
+            <div class="step-top"><span class="step-icon"><i class="bi bi-hammer"></i></span><span class="step-label">Step 03</span></div>
+            <h3>Make &amp; Fit</h3>
+            <p>Work is made to size and fitted neatly at your place.</p>
+            <span class="big-num">03</span>
+          </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-          <div class="step"><span class="num">4</span><h3>Handover</h3><p>We check every detail with you before we finish.</p></div>
+          <div class="step" style="--p: 100%">
+            <span class="bar"></span>
+            <div class="step-top"><span class="step-icon"><i class="bi bi-key"></i></span><span class="step-label">Step 04</span></div>
+            <h3>Handover</h3>
+            <p>We check every detail with you before we finish.</p>
+            <span class="big-num">04</span>
+          </div>
         </div>
       </div>
     </div>
@@ -176,28 +235,33 @@
   <!-- ================= STEP 7: GALLERY ================= -->
   <section id="gallery" class="section bg-soft">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="section-head">
         <p class="eyebrow dark">Design Ideas</p>
         <h2 class="section-title">Gallery</h2>
+        <p class="section-intro">Ideas for bedrooms, kitchens, living rooms and more. Click any photo to view it larger.</p>
       </div>
       <!--
         These are free stock photos, not S.V. Interiors' own projects.
         To use your own work photos: put them in the images/ folder and change the
         src="images/..." of a tile below (the pop-up viewer picks it up automatically).
       -->
-      <div class="row g-3">
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/bedroom.jpg" alt="Bedroom Interiors" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Bedroom Interiors</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/living-room.jpg" alt="Living Room" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Living Room</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/kitchen-cabinets.jpg" alt="Kitchen Cabinets" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Kitchen Cabinets</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/modular-kitchen.jpg" alt="Modular Kitchen" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Modular Kitchen</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/wall-panelling.jpg" alt="Wall Panelling" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Wall Panelling</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/master-bedroom.jpg" alt="Master Bedroom" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Master Bedroom</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/white-kitchen.jpg" alt="Contemporary Kitchen" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Contemporary Kitchen</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/wooden-ceiling.jpg" alt="Designer Ceiling" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Designer Ceiling</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/lounge-corner.jpg" alt="Lounge Corner" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Lounge Corner</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/guest-bedroom.jpg" alt="Guest Bedroom" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Guest Bedroom</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/wooden-furniture.jpg" alt="Wooden Furniture" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Wooden Furniture</span></button></div>
-        <div class="col-6 col-lg-3"><button type="button" class="tile"><img src="images/decoration.jpg" alt="Home Decoration" loading="lazy"><i class="bi bi-arrows-fullscreen zoom"></i><span>Home Decoration</span></button></div>
+      <!-- How a tile works (Bootstrap only, no custom script):
+           the outer button opens the pop-up (data-bs-toggle="modal"),
+           the inner span moves the pop-up's carousel to that photo (data-bs-slide-to="number").
+           Photo numbers start at 0 and must match the order of the photos in the pop-up below. -->
+      <div class="gallery-grid">
+        <button type="button" class="tile big" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="0"><img src="images/bedroom.jpg" alt="Bedroom Interiors" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Bedroom</small>Bedroom Interiors</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="1"><img src="images/living-room.jpg" alt="Living Room" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Living</small>Living Room</span></span></button>
+        <button type="button" class="tile tall" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="2"><img src="images/kitchen-cabinets.jpg" alt="Kitchen Cabinets" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Kitchen</small>Kitchen Cabinets</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="3"><img src="images/modular-kitchen.jpg" alt="Modular Kitchen" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Kitchen</small>Modular Kitchen</span></span></button>
+        <button type="button" class="tile wide" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="4"><img src="images/wall-panelling.jpg" alt="Wall Panelling" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Living</small>Wall Panelling</span></span></button>
+        <button type="button" class="tile tall" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="5"><img src="images/master-bedroom.jpg" alt="Master Bedroom" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Bedroom</small>Master Bedroom</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="6"><img src="images/white-kitchen.jpg" alt="Contemporary Kitchen" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Kitchen</small>Contemporary Kitchen</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="7"><img src="images/wooden-ceiling.jpg" alt="Designer Ceiling" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Ceiling</small>Designer Ceiling</span></span></button>
+        <button type="button" class="tile wide" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="8"><img src="images/lounge-corner.jpg" alt="Lounge Corner" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Living</small>Lounge Corner</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="9"><img src="images/guest-bedroom.jpg" alt="Guest Bedroom" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Bedroom</small>Guest Bedroom</span></span></button>
+        <button type="button" class="tile" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="10"><img src="images/wooden-furniture.jpg" alt="Dining Room" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Dining</small>Dining Room</span></span></button>
+        <button type="button" class="tile wide" data-bs-toggle="modal" data-bs-target="#galleryModal"><span class="tile-inner" data-bs-target="#galleryCarousel" data-bs-slide-to="11"><img src="images/decoration.jpg" alt="Home Decoration" loading="lazy"><i class="bi bi-arrows-angle-expand zoom"></i><span class="tile-label"><small>Decor</small>Home Decoration</span></span></button>
       </div>
     </div>
   </section>
@@ -217,9 +281,10 @@
   <!-- ================= STEP 9: CONTACT ================= -->
   <section id="contact" class="section">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="section-head">
         <p class="eyebrow dark">Get In Touch</p>
         <h2 class="section-title">Contact Us</h2>
+        <p class="section-intro">Call, WhatsApp or visit us. We are happy to discuss your space and ideas.</p>
       </div>
       <div class="row g-4">
         <div class="col-lg-5">
@@ -227,14 +292,20 @@
             <h3>S.V. Interiors</h3>
             <p class="mb-4">K. Vijay Kumar</p>
 
-            <p class="label">Phone</p>
-            <p><a href="tel:+919948077546">99480 77546</a></p>
+            <div class="c-row"><i class="bi bi-telephone"></i><div>
+              <p class="label">Phone</p>
+              <p><a href="tel:+919948077546">99480 77546</a></p>
+            </div></div>
 
-            <p class="label">WhatsApp</p>
-            <p><a href="https://wa.me/919640202793" target="_blank" rel="noopener">96402 02793</a></p>
+            <div class="c-row"><i class="bi bi-whatsapp"></i><div>
+              <p class="label">WhatsApp</p>
+              <p><a href="https://wa.me/919640202793" target="_blank" rel="noopener">96402 02793</a></p>
+            </div></div>
 
-            <p class="label">Address</p>
-            <p class="mb-0">H. No. 10-870/65/1/A/1, Sri Chandishwar Nagar, Nagaram, Keesara (M), Medchal-Malkajgiri Dist. - 500 083.</p>
+            <div class="c-row"><i class="bi bi-geo-alt"></i><div>
+              <p class="label">Address</p>
+              <p class="mb-0">H. No. 10-870/65/1/A/1, Sri Chandishwar Nagar, Nagaram, Keesara (M), Medchal-Malkajgiri Dist. - 500 083.</p>
+            </div></div>
           </div>
         </div>
         <div class="col-lg-7">
@@ -248,11 +319,33 @@
   </section>
 
   <!-- ================= STEP 10: FOOTER ================= -->
-  <footer class="site-footer text-center">
+  <footer class="site-footer">
     <div class="container">
-      <p class="mb-1"><strong>S.V. Interiors</strong> · Interior Decorators, Wardrobes, Wall Panelling, Kitchen Cabinets, Partitions, Designer Ceilings, etc.</p>
-      <p class="mb-1">Call: <a href="tel:+919948077546">99480 77546</a> · WhatsApp: <a href="https://wa.me/919640202793" target="_blank" rel="noopener">96402 02793</a></p>
-      <p class="mb-0 small">&copy; 2026 S.V. Interiors. All rights reserved.</p>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand text-white" href="#home"><span class="logo-mark">SV</span> S.V. <span class="gold">Interiors</span></a>
+          <p class="mt-3 mb-0">Interior Decorators, Wardrobes, Wall Panelling, Kitchen Cabinets, Partitions, Designer Ceilings, etc. Serving Nagaram, Keesara and Hyderabad.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Quick Links</h4>
+          <ul class="f-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Contact</h4>
+          <ul class="f-links">
+            <li><i class="bi bi-telephone"></i> Call: <a href="tel:+919948077546">99480 77546</a></li>
+            <li><i class="bi bi-whatsapp"></i> WhatsApp: <a href="https://wa.me/919640202793" target="_blank" rel="noopener">96402 02793</a></li>
+            <li><i class="bi bi-geo-alt"></i> Nagaram, Keesara, Hyderabad - 500 083</li>
+          </ul>
+        </div>
+      </div>
+      <p class="f-bottom mb-0 small">&copy; 2026 S.V. Interiors. All rights reserved.</p>
     </div>
   </footer>
 
@@ -267,7 +360,7 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
-        <form action="https://formsubmit.co/mounikakesina3399@gmail.com" method="POST">
+        <form action="https://formsubmit.co/subhash032003@gmail.com" method="POST">
           <div class="modal-body">
             <p class="small mb-3">Tell us about your requirement. Our team will review it and email you the quote.</p>
 
@@ -325,21 +418,48 @@
   </div>
 
   <!-- ================= GALLERY POP-UP (opens when any gallery photo is clicked) =================
-       Left: all photos as thumbnails. Right: the selected photo shown large. -->
-  <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryTitle" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
+       Built only with Bootstrap's Modal + Carousel.
+       Left: all photos as thumbnails (these are the carousel's indicator buttons).
+       Right: the selected photo shown large, with previous / next arrows. -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-label="Photo gallery" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
       <div class="modal-content gallery-modal">
-        <div class="modal-header">
-          <h2 class="modal-title" id="galleryTitle">Gallery</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-thumbs" id="galleryThumbs"></div>
+        <!-- Close button; each photo shows its own name at the top (g-head) -->
+        <button type="button" class="btn-close btn-close-white g-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div id="galleryCarousel" class="carousel slide carousel-fade gallery-body">
+          <!-- Thumbnails -->
+          <div class="carousel-indicators gallery-thumbs">
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Bedroom Interiors"><img src="images/bedroom.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1" aria-label="Living Room"><img src="images/living-room.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2" aria-label="Kitchen Cabinets"><img src="images/kitchen-cabinets.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3" aria-label="Modular Kitchen"><img src="images/modular-kitchen.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="4" aria-label="Wall Panelling"><img src="images/wall-panelling.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="5" aria-label="Master Bedroom"><img src="images/master-bedroom.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="6" aria-label="Contemporary Kitchen"><img src="images/white-kitchen.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="7" aria-label="Designer Ceiling"><img src="images/wooden-ceiling.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="8" aria-label="Lounge Corner"><img src="images/lounge-corner.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="9" aria-label="Guest Bedroom"><img src="images/guest-bedroom.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="10" aria-label="Dining Room"><img src="images/wooden-furniture.jpg" alt=""></button>
+            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="11" aria-label="Home Decoration"><img src="images/decoration.jpg" alt=""></button>
+          </div>
+          <!-- Big photo -->
           <div class="gallery-stage">
-            <img id="galleryBig" src="" alt="">
-            <button type="button" class="g-nav prev" id="galleryPrev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
-            <button type="button" class="g-nav next" id="galleryNext" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
-            <p class="g-caption" id="galleryCaption"></p>
+            <div class="carousel-inner">
+              <div class="carousel-item active"><div class="g-head"><h3>Bedroom Interiors</h3><span>01 / 12</span></div><img src="images/bedroom.jpg" alt="Bedroom Interiors"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Living Room</h3><span>02 / 12</span></div><img src="images/living-room.jpg" alt="Living Room"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Kitchen Cabinets</h3><span>03 / 12</span></div><img src="images/kitchen-cabinets.jpg" alt="Kitchen Cabinets"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Modular Kitchen</h3><span>04 / 12</span></div><img src="images/modular-kitchen.jpg" alt="Modular Kitchen"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Wall Panelling</h3><span>05 / 12</span></div><img src="images/wall-panelling.jpg" alt="Wall Panelling"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Master Bedroom</h3><span>06 / 12</span></div><img src="images/master-bedroom.jpg" alt="Master Bedroom"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Contemporary Kitchen</h3><span>07 / 12</span></div><img src="images/white-kitchen.jpg" alt="Contemporary Kitchen"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Designer Ceiling</h3><span>08 / 12</span></div><img src="images/wooden-ceiling.jpg" alt="Designer Ceiling"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Lounge Corner</h3><span>09 / 12</span></div><img src="images/lounge-corner.jpg" alt="Lounge Corner"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Guest Bedroom</h3><span>10 / 12</span></div><img src="images/guest-bedroom.jpg" alt="Guest Bedroom"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Dining Room</h3><span>11 / 12</span></div><img src="images/wooden-furniture.jpg" alt="Dining Room"></div>
+              <div class="carousel-item"><div class="g-head"><h3>Home Decoration</h3><span>12 / 12</span></div><img src="images/decoration.jpg" alt="Home Decoration"></div>
+            </div>
+            <button class="carousel-control-prev g-nav" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev"><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Previous</span></button>
+            <button class="carousel-control-next g-nav" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next"><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Next</span></button>
           </div>
         </div>
       </div>
@@ -351,45 +471,7 @@
     <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.3.6 4.4 1.8 6.300L3 29l7.400-1.900c1.800 1 3.700 1.500 5.700 1.500 7 0 12.700-5.600 12.700-12.500S23 3 16 3zm0 22.900c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.200-.3-.4c-1.100-1.600-1.700-3.500-1.700-5.400C5.300 9.900 10.100 5.200 16 5.200s10.700 4.700 10.700 10.500S21.900 25.900 16 25.900zm5.900-7.800c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7.100-.1.300-.4.500-.6.200-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.700s1.200 3.200 1.400 3.400c.2.200 2.300 3.500 5.600 4.900.8.300 1.400.5 1.900.6.8.300 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg>
   </a>
 
-  <!-- Bootstrap 5 JavaScript: makes the phone menu open and close. (Bootstrap's own file; we wrote no JavaScript.) -->
+  <!-- Bootstrap 5 JavaScript: runs the phone menu, the pop-ups and the gallery carousel. (Bootstrap's own file; we wrote no JavaScript.) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Gallery pop-up: builds the thumbnail list from the gallery tiles and shows the clicked photo large -->
-  <script>
-    (function () {
-      var tiles = document.querySelectorAll('#gallery .tile');
-      var photos = Array.prototype.map.call(tiles, function (t) { var img = t.querySelector('img'); return { src: img.src, alt: img.alt }; });
-      var thumbs = document.getElementById('galleryThumbs');
-      var big = document.getElementById('galleryBig');
-      var caption = document.getElementById('galleryCaption');
-      var modal = new bootstrap.Modal(document.getElementById('galleryModal'));
-      var current = 0;
-
-      photos.forEach(function (p, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.innerHTML = '<img src="' + p.src + '" alt="' + p.alt + '">';
-        b.addEventListener('click', function () { show(i); });
-        thumbs.appendChild(b);
-      });
-
-      function show(i) {
-        current = (i + photos.length) % photos.length;
-        big.src = photos[current].src;
-        big.alt = photos[current].alt;
-        caption.textContent = photos[current].alt + '  (' + (current + 1) + ' / ' + photos.length + ')';
-        Array.prototype.forEach.call(thumbs.children, function (b, j) { b.classList.toggle('active', j === current); });
-        thumbs.children[current].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
-
-      tiles.forEach(function (t, i) { t.addEventListener('click', function () { show(i); modal.show(); }); });
-      document.getElementById('galleryPrev').addEventListener('click', function () { show(current - 1); });
-      document.getElementById('galleryNext').addEventListener('click', function () { show(current + 1); });
-      document.getElementById('galleryModal').addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
-      });
-    })();
-  </script>
 </body>
 </html>

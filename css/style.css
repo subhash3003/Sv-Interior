@@ -7,203 +7,401 @@
 :root {
   --teal: #1f3b4d;
   --teal-dark: #142836;
+  --ink: #0f1e29;
   --gold: #d4a64a;
   --gold-dark: #b98a2e;
-  --soft: #f5f1ea;
-  --text: #3a4750;
+  --bg: #f8f5ef;     /* the ONE page background used by every section */
+  --soft: #fff;      /* small boxes (icons etc.) sit on it in white */
+  --line: #e9e2d6;
+  --text: #4a5660;
+  /* Fonts in one place: every heading uses --font-head, all other text uses --font-body */
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', 'Segoe UI', sans-serif;
+  --radius: 4px;
 }
 
 /* STEP 2: Basic page settings */
 html { scroll-behavior: smooth; }              /* smooth scrolling when clicking menu links */
-body { font-family: 'Poppins', sans-serif; color: var(--text); }
-h1, h2, h3, .navbar-brand { font-family: 'Playfair Display', serif; }
+body { font-variant-numeric: lining-nums; font-family: var(--font-body); font-size: 1.02rem; color: var(--text); line-height: 1.75; background: var(--bg); }
+h1, h2, h3, h4, h5, .navbar-brand, .modal-title { font-family: var(--font-head); font-weight: 600; letter-spacing: .2px; }
+.btn, .nav-link, .form-control, .form-select, .form-label { font-family: var(--font-body); }
 section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu from covering titles */
-.section { padding: 80px 0; }
-.bg-soft { background: var(--soft); }
+.section { padding: 110px 0; }
+.bg-soft { background: var(--bg); }   /* same background everywhere; sections are separated by a thin line */
+.section + .section { border-top: 1px solid var(--line); }
+@media (min-width: 992px) { .container { max-width: min(1680px, 92vw); } }   /* use the full screen width on laptops / large screens */
 .gold { color: var(--gold); }
+::selection { background: var(--gold); color: var(--ink); }
 
 /* STEP 3: Buttons */
-.btn { border-radius: 50px; padding: 10px 26px; font-weight: 500; }
-.btn-gold { background: var(--gold); color: var(--teal-dark); border: 0; }
-.btn-gold:hover { background: var(--gold-dark); color: #fff; }
+.btn { border-radius: var(--radius); padding: 12px 30px; font-weight: 500; font-size: .9rem; letter-spacing: 1px; text-transform: uppercase; transition: all .3s; }
+.btn-lg { padding: 15px 34px; font-size: .92rem; }
+.btn-gold { background: var(--gold); color: var(--ink); border: 1px solid var(--gold); }
+.btn-gold:hover { background: transparent; color: var(--gold); border-color: var(--gold); }
 .btn-whatsapp { background: #25d366; color: #fff; border: 0; }
 .btn-whatsapp:hover { background: #1ebe5b; color: #fff; }
+.btn-outline-light:hover { color: var(--ink); }
 
-.btn-outline-gold { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 8px 24px; }
-.btn-outline-gold:hover { background: var(--gold); color: var(--teal-dark); }
+.btn-outline-gold { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 9px 24px; }
+.btn-outline-gold:hover { background: var(--gold); color: var(--ink); }
 
 /* Get Quote pop-up */
-.quote-modal { border: 0; border-radius: 16px; overflow: hidden; }
-.quote-modal .modal-header { background: var(--teal); color: #fff; border: 0; }
-.quote-modal .modal-title { font-family: 'Playfair Display', serif; color: var(--gold); }
-.quote-modal .form-label { font-size: .85rem; font-weight: 500; color: var(--teal); margin-bottom: 4px; }
-.quote-modal .form-control:focus, .quote-modal .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(212,166,74,.25); }
-.quote-modal .modal-footer { border: 0; padding-top: 0; }
+.quote-modal { border: 0; border-radius: var(--radius); overflow: hidden; }
+.quote-modal .modal-header { background: var(--teal-dark); color: #fff; border: 0; padding: 20px 24px; }
+.quote-modal .modal-title { font-family: var(--font-head); color: var(--gold); }
+.quote-modal .modal-body { padding: 24px; }
+.quote-modal .form-label { font-size: .8rem; font-weight: 500; color: var(--teal); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.quote-modal .form-control, .quote-modal .form-select { border-radius: var(--radius); border-color: var(--line); padding: 10px 12px; }
+.quote-modal .form-control:focus, .quote-modal .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(212,166,74,.2); }
+.quote-modal .modal-footer { border: 0; padding: 0 24px 24px; }
 
-/* STEP 4: Navbar */
-.site-nav { background: var(--teal-dark); padding: 12px 0; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
-.navbar-brand { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+/* STEP 4: Navbar - logo left, links centre, buttons right.
+   Solid white bar with dark text by default. In browsers that support CSS scroll-driven animations
+   (Chrome, Edge, Safari) it starts transparent with white text over the hero photo and fades to
+   solid white during the first 150px of scrolling. Other browsers simply keep the solid bar. */
+.site-nav {
+  background: #fff; color: var(--ink); padding: 10px 0;
+  border-bottom: 1px solid var(--line); box-shadow: 0 8px 30px rgba(15,30,41,.08);
+}
+@supports (animation-timeline: scroll()) {
+  .site-nav { animation: nav-solid linear both; animation-timeline: scroll(root); animation-range: 0 150px; }
+  @keyframes nav-solid {
+    from { background: transparent; color: var(--ink); padding: 22px 0; border-bottom-color: transparent; box-shadow: none; }
+    to   { background: #fff; color: var(--ink); padding: 10px 0; border-bottom-color: var(--line); box-shadow: 0 8px 30px rgba(15,30,41,.08); }
+  }
+  /* when the phone menu is open, always show the solid bar */
+  .site-nav:has(.navbar-collapse.show, .navbar-collapse.collapsing) { animation: none; }
+}
+.navbar-brand, .site-nav .navbar-brand:hover { font-size: 1.65rem; font-weight: 700; display: flex; align-items: center; gap: 10px; color: inherit; }
+.site-nav .navbar-brand .gold { color: var(--gold-dark); }
 .logo-mark {
-  border: 2px solid var(--gold); color: var(--gold);
-  width: 40px; height: 40px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+  border: 1px solid var(--gold); color: var(--gold);
+  width: 44px; height: 44px; border-radius: 50%; font-family: var(--font-head); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
 }
-.site-nav .nav-link { color: #e8edf0; font-size: .95rem; }
-.site-nav .nav-link:hover { color: var(--gold); }
-.site-nav .btn { white-space: nowrap; }
+.site-nav .nav-link {
+  color: inherit; font-size: .8rem; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+  position: relative; transition: color .3s;
+}
+.site-nav .nav-link:hover, .site-nav .nav-link.active { color: var(--gold-dark); }   /* .active is set by Bootstrap ScrollSpy */
+.nav-actions { display: flex; gap: 10px; }
+.site-nav .btn { white-space: nowrap; padding: 10px 20px; font-size: .76rem; }
+.site-nav .btn-outline-gold { color: inherit; }
+.site-nav .btn-outline-gold:hover { color: var(--ink); }
+.site-nav .navbar-toggler { color: inherit; border: 1px solid var(--gold); border-radius: var(--radius); padding: 4px 10px; font-size: 1.6rem; line-height: 1; }
+.site-nav .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(212,166,74,.25); }
+@media (min-width: 992px) {
+  .site-nav .navbar-nav { gap: 6px; }
+  .site-nav .nav-link { padding: 8px 12px !important; }
+  .site-nav .nav-link::after {   /* thin gold line under the hovered / current link */
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px;
+    background: var(--gold); transform: scaleX(0); transition: transform .3s;
+  }
+  .site-nav .nav-link:hover::after, .site-nav .nav-link.active::after { transform: scaleX(1); }
+}
 @media (min-width: 992px) and (max-width: 1199px) {  /* small laptops: tighten the menu so everything fits on one line */
-  .site-nav .nav-link { padding-left: .4rem; padding-right: .4rem; font-size: .88rem; }
-  .site-nav .btn { padding: 8px 14px; font-size: .9rem; }
+  .site-nav .navbar-nav { gap: 0; }
+  .site-nav .nav-link { padding: 8px 8px !important; font-size: .74rem; letter-spacing: 1px; }
+  .site-nav .nav-link::after { left: 8px; right: 8px; }
+  .site-nav .btn { padding: 9px 12px; font-size: .72rem; }
+  .navbar-brand { font-size: 1.4rem; }
+}
+@media (max-width: 991px) {   /* phones & tablets: solid dropdown panel with divided links and full-width buttons */
+  .site-nav .navbar-collapse { background: #fff; color: var(--ink); margin: 10px -12px -10px; padding: 4px 20px 20px; border-top: 1px solid var(--line); }
+  .site-nav .nav-link { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav-actions { margin-top: 18px; }
+  .nav-actions .btn { flex: 1; padding: 12px; }
 }
 
-/* STEP 5: Hero (gradient background, no image needed) */
+/* STEP 5: Hero - the photo fades into the same cream page background on the left, so the
+   first screen matches every section below it. Text is dark, like the rest of the page. */
 .hero {
-  min-height: 100vh; padding: 120px 0 80px; color: var(--teal);
-  /* a soft white layer on top of the photo keeps the text easy to read and the photo bright */
+  position: relative; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink);
+  background: var(--bg); overflow: hidden;
+}
+.hero::before {   /* the photo: right side of the screen, shown sharp and clear, softly blended into the cream on its left edge */
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 52%;
   background:
-    linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 100%),
-    url('../images/bedroom.jpg') center / cover no-repeat;
+    linear-gradient(90deg, var(--bg) 0%, rgba(248,245,239,0) 18%),
+    url('../images/hero.jpg') center / cover no-repeat;
 }
-.hero .eyebrow { color: #946b1c; }
-@media (max-width: 767px) {            /* on phones the text covers the full width, so use an even white layer */
-  .hero { background:
-    linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.8)),
-    url('../images/bedroom.jpg') center / cover no-repeat; }
+.hero > * { position: relative; }   /* keeps text and the strip above the photo */
+@media (max-width: 991px) {   /* tablets & phones: photo behind the text with a light cream layer */
+  .hero::before { width: 100%; background: linear-gradient(rgba(248,245,239,.88), rgba(248,245,239,.82)), url('../images/hero.jpg') center / cover no-repeat; }
 }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
-.lead-text { font-size: 1.15rem; font-weight: 300; margin-bottom: 30px; max-width: 560px; }
-.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
+.hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 140px; padding-bottom: 60px; }
+.hero h1 { font-size: clamp(2.9rem, 7vw, 5.4rem); font-weight: 600; line-height: 1.08; margin-bottom: 24px; }
+.hero h1 em { color: var(--gold-dark); font-style: italic; padding-right: .1em; }
+.hero .eyebrow { color: var(--gold-dark); }
+.lead-text { font-size: 1.15rem; font-weight: 400; margin-bottom: 36px; max-width: 540px; color: var(--text); }
+.btn-outline-ink { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn-outline-ink:hover { background: var(--ink); color: #fff; }
+.hero-strip { background: rgba(255,255,255,.85); border-top: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hs-item { display: flex; align-items: center; gap: 16px; padding: 26px 10px; }
+.hs-item i { font-size: 1.6rem; color: var(--gold-dark); }
+.hs-item strong { display: block; font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; color: var(--ink); }
+.hs-item span { font-size: .85rem; color: var(--text); }
+@media (min-width: 768px) { .hero-strip .col-md-4 + .col-md-4 .hs-item { border-left: 1px solid var(--line); padding-left: 30px; } }
+@media (max-width: 767px) {
+  .hs-item { padding: 14px 0; }
+}
+
+/* Small gold label above titles, with a short line before it (and after it when centred) */
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 500; margin-bottom: 14px; }
+.eyebrow::before, .section-head .eyebrow::after { content: ""; display: inline-block; width: 34px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 12px; }
+.section-head .eyebrow::after { margin: 0 0 0 12px; }
 .eyebrow.dark { color: var(--gold-dark); }
 
-/* STEP 6: Section titles */
-.section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--teal); font-weight: 700; margin-bottom: 20px; }
-.text-center .section-title::after { content: ""; display: block; width: 60px; height: 3px; background: var(--gold); margin: 16px auto 0; border-radius: 3px; }
-
-/* Hero: three short trust points under the text */
-.hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 26px; font-weight: 500; }
-.hero-points i { color: var(--gold-dark); margin-right: 6px; }
-@media (max-width: 575px) { .hero-points { justify-content: center; } }
+/* STEP 6: Section titles - every section uses the same centred heading block (.section-head) */
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+.section-title { font-size: clamp(2.3rem, 4.6vw, 3.4rem); color: var(--ink); font-weight: 600; line-height: 1.15; margin-bottom: 18px; }
+.section-intro { font-size: 1.02rem; color: var(--text); margin: 0; }
 
 /* STEP 7: About (main photo + small overlapping photo + badge) */
-.about-visual { position: relative; padding: 0 0 50px 0; }
-.about-main { width: 85%; height: 420px; object-fit: cover; border-radius: 18px; box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+.about-visual { position: relative; padding: 0 0 60px 0; }
+@media (min-width: 992px) {   /* gold outline frame behind the main photo (laptops only, so it never pushes past a phone screen) */
+  .about-visual::before {
+    content: ""; position: absolute; top: -18px; left: -18px; width: 60%; height: 70%;
+    border: 1px solid var(--gold); z-index: 0;
+  }
+}
+.about-main { position: relative; z-index: 1; width: 85%; height: 460px; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 60px rgba(15,30,41,.18); }
 .about-inset {
-  position: absolute; right: 0; bottom: 0; width: 48%; height: 230px; object-fit: cover;
-  border-radius: 16px; border: 8px solid #fff; box-shadow: 0 15px 35px rgba(0,0,0,.18);
+  position: absolute; z-index: 2; right: 0; bottom: 0; width: 48%; height: 250px; object-fit: cover;
+  border-radius: var(--radius); border: 10px solid #fff; box-shadow: 0 20px 45px rgba(15,30,41,.22);
 }
 .about-badge {
-  position: absolute; left: 20px; top: 20px; background: var(--teal-dark); color: #fff;
-  padding: 10px 18px 10px 10px; border-radius: 50px; font-size: .85rem; letter-spacing: 1px;
-  display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  position: absolute; z-index: 3; left: 24px; bottom: 24px; background: var(--ink); color: #fff;
+  padding: 14px 22px 14px 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.25);
 }
-.about-badge .logo-mark { width: 34px; height: 34px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: .85rem; }
-#about p { line-height: 1.8; }
-.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+.about-badge .logo-mark { width: 44px; height: 44px; font-family: var(--font-head); font-weight: 700; }
+.about-badge strong { display: block; font-family: var(--font-head); font-size: 1.2rem; color: var(--gold); line-height: 1.2; }
+.about-badge small { color: #b9c5cc; letter-spacing: 1px; }
+#about p { line-height: 1.85; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.about-features > div { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; }
 .about-features i {
-  width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--gold-dark);
-  display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 10px;
+  grid-row: span 2; width: 48px; height: 48px; border: 1px solid var(--line); color: var(--gold-dark);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem;
 }
-.about-features h3 { font-size: 1.05rem; color: var(--teal); margin-bottom: 4px; }
-.about-features p { font-size: .88rem; margin: 0; line-height: 1.5 !important; }
+.about-features h3 { font-size: 1.3rem; color: var(--ink); margin: 2px 0 2px; }
+.about-features p { font-size: .87rem; margin: 0; line-height: 1.5 !important; }
 @media (max-width: 575px) {
-  .about-main { width: 100%; height: 280px; }
-  .about-inset { height: 150px; }
+  .about-main { width: 100%; height: 300px; }
+  .about-inset { height: 150px; border-width: 6px; }
+  .about-badge { left: 12px; bottom: 12px; }
   .about-features { grid-template-columns: 1fr; }
 }
 
-/* STEP 8: Service cards */
+/* STEP 8: Service cards - photo on top, numbered 01-06 automatically.
+   On hover: card lifts, photo slowly zooms, icon turns gold, gold line grows along the bottom,
+   and the "Get Quote" link slides in. */
+#services .row.g-4 { counter-reset: svc; }
 .service-card {
-  background: #fff; border-radius: 16px; padding: 35px 28px; height: 100%;
-  border-top: 4px solid var(--gold); box-shadow: 0 6px 20px rgba(0,0,0,.07);
-  transition: transform .3s, box-shadow .3s;
+  position: relative; background: #fff; height: 100%; overflow: hidden; display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius); counter-increment: svc;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
 }
-.service-card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0,0,0,.14); }
-.service-card .icon {
-  width: 64px; height: 64px; border-radius: 16px; margin-bottom: 18px; font-size: 1.7rem;
-  background: var(--soft); color: var(--gold-dark); display: inline-flex; align-items: center; justify-content: center;
-  transition: background .3s, color .3s;
+.service-card::before {   /* gold line that grows along the bottom on hover */
+  content: ""; position: absolute; z-index: 2; left: 0; bottom: 0; height: 3px; width: 0; background: var(--gold); transition: width .5s;
 }
-.service-card:hover .icon { background: var(--teal); color: var(--gold); }
-.service-card h3 { font-size: 1.35rem; color: var(--teal); }
-.service-card p { margin-bottom: 0; font-size: .95rem; }
+.service-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(15,30,41,.15); }
+.service-card:hover::before { width: 100%; }
 
-/* STEP 9: Process steps */
-.step .num {
-  width: 60px; height: 60px; border-radius: 50%; margin-bottom: 15px;
-  background: var(--teal); color: var(--gold); font-size: 1.5rem; font-weight: 600;
-  display: inline-flex; align-items: center; justify-content: center;
+.sc-img { position: relative; height: 260px; overflow: hidden; }
+.sc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.sc-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,30,41,0) 55%, rgba(15,30,41,.35)); transition: background .5s; }
+.service-card:hover .sc-img img { transform: scale(1.1); }
+.service-card:hover .sc-img::after { background: linear-gradient(180deg, rgba(15,30,41,.05) 0%, rgba(15,30,41,.45)); }
+.service-card .icon {   /* sits half over the photo, half over the white text area */
+  position: absolute; z-index: 2; left: 30px; top: -32px; width: 64px; height: 64px; font-size: 1.6rem;
+  background: #fff; color: var(--gold-dark); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 25px rgba(15,30,41,.12); border-radius: var(--radius); transition: background .4s, color .4s, transform .4s;
 }
-.step h3 { font-size: 1.2rem; color: var(--teal); }
-.step p { font-size: .93rem; }
+.service-card:hover .icon { background: var(--gold); color: var(--ink); transform: rotate(-6deg); }
 
-/* STEP 10: Gallery tiles (each is a button; clicking opens the pop-up viewer) */
-.tile {
-  position: relative; display: block; width: 100%; height: 220px; padding: 0; border: 0;
-  border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--teal);
-  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+.sc-body { position: relative; flex: 1; padding: 54px 30px 30px; display: flex; flex-direction: column; }
+.sc-body::after {   /* big outlined number 01-06 */
+  content: "0" counter(svc); position: absolute; top: 16px; right: 26px;
+  font-family: var(--font-head); font-size: 3.2rem; font-weight: 700; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px var(--line); transition: -webkit-text-stroke-color .4s;
 }
-.tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s, opacity .3s; }
-.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(20,40,54,.75)); }
-.tile span {
-  position: absolute; left: 16px; bottom: 14px; z-index: 1; color: #fff;
-  font-weight: 500; font-size: .92rem; text-align: left;
+.service-card:hover .sc-body::after { -webkit-text-stroke-color: var(--gold); }
+.service-card h3 { font-size: 1.75rem; color: var(--ink); margin-bottom: 10px; transition: color .4s; }
+.service-card:hover h3 { color: var(--gold-dark); }
+.service-card p { margin-bottom: 18px; font-size: .93rem; }
+.sc-link {
+  margin-top: auto; align-self: flex-start; padding: 0; border: 0; background: none; color: var(--gold-dark);
+  font-size: .78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s;
+}
+.sc-link i { margin-left: 6px; display: inline-block; transition: transform .3s; }
+.sc-link:hover i { transform: translateX(5px); }
+.service-card:hover .sc-link, .sc-link:focus-visible { opacity: 1; transform: none; }
+@media (hover: none) { .sc-link { opacity: 1; transform: none; } }   /* phones: always show the link */
+@media (max-width: 575px) { .sc-img { height: 220px; } }
+
+/* STEP 9: Process - four white step cards. The gold bar on top fills a bit more on each step
+   (25% → 100%) to show progress; arrow circles join the cards on laptops. */
+.step {
+  position: relative; height: 100%; padding: 40px 30px 110px; background: #fff; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+}
+.step .bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--line); }
+.step .bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--gold); transition: width .6s; }
+.step:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(15,30,41,.12); }
+.step:hover .bar::after { width: 100%; }
+.step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+.step-icon {
+  width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-dark);
+  display: flex; align-items: center; justify-content: center; font-size: 1.45rem; transition: background .4s, color .4s;
+}
+.step:hover .step-icon { background: var(--gold); color: var(--ink); }
+.step-label { font-size: .72rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-dark); }
+.step h3 { position: relative; font-size: 1.7rem; color: var(--ink); margin-bottom: 10px; }
+.step p { position: relative; font-size: .93rem; margin: 0; max-width: 260px; }
+.big-num {   /* large faint outlined number in the corner */
+  position: absolute; right: 18px; bottom: -18px; font-family: var(--font-head); font-size: 6.5rem; font-weight: 700; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none; transition: -webkit-text-stroke-color .4s;
+}
+.step:hover .big-num { -webkit-text-stroke-color: rgba(212,166,74,.55); }
+@media (min-width: 992px) {   /* arrow circle between cards */
+  .steps > div { position: relative; }
+  .steps > div:not(:last-child)::after {
+    content: "\F138"; font-family: "bootstrap-icons"; position: absolute; z-index: 2; top: 50%; right: -18px; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 1rem;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--bg);
+  }
+}
+
+/* STEP 10: Gallery (mixed-size photo grid). Each tile is a button that opens the pop-up. */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 16px;
+  grid-auto-flow: dense;   /* fills gaps so the grid stays neat */
+}
+.tile.big { grid-column: span 2; grid-row: span 2; }
+.tile.tall { grid-row: span 2; }
+.tile.wide { grid-column: span 2; }
+.tile { position: relative; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: var(--ink); border-radius: var(--radius); }
+.tile-inner { position: absolute; inset: 0; display: block; }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tile-inner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(15,30,41,.85) 100%); transition: background .4s;
+}
+.tile-label {
+  position: absolute; left: 20px; right: 60px; bottom: 18px; z-index: 1; color: #fff; text-align: left;
+  font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; line-height: 1.2;
+}
+.tile-label small {
+  display: block; font-family: var(--font-body); font-size: .7rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
 }
 .tile .zoom {
-  position: absolute; top: 12px; right: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%;
-  background: var(--gold); color: var(--teal-dark); display: flex; align-items: center; justify-content: center;
-  opacity: 0; transform: scale(.7); transition: .3s;
+  position: absolute; top: 16px; right: 16px; z-index: 1; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--gold); color: var(--ink); display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(.6) rotate(-45deg); transition: .4s;
 }
 .tile:hover img, .tile:focus-visible img { transform: scale(1.08); }
-.tile:hover .zoom, .tile:focus-visible .zoom { opacity: 1; transform: scale(1); }
-@media (hover: none) { .tile .zoom { opacity: 1; transform: scale(1); } }  /* phones: always show the icon */
-@media (min-width: 992px) { .tile { height: 240px; } }
-
-/* Gallery pop-up: thumbnails on one side, big photo on the other */
-.gallery-modal { background: #0f1e29; color: #fff; border: 0; border-radius: 16px; overflow: hidden; }
-.gallery-modal .modal-header { border-color: rgba(255,255,255,.1); }
-.gallery-modal .modal-title { font-family: 'Playfair Display', serif; color: var(--gold); }
-.gallery-body { display: flex; height: min(78vh, 680px); }
-.gallery-thumbs {
-  flex: 0 0 200px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
-  border-right: 1px solid rgba(255,255,255,.1);
-}
-.gallery-thumbs button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; opacity: .55; transition: .2s; }
-.gallery-thumbs button:hover { opacity: .9; }
-.gallery-thumbs button.active { border-color: var(--gold); opacity: 1; }
-.gallery-thumbs img { display: block; width: 100%; height: 100px; object-fit: cover; }
-.gallery-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 16px 48px; min-width: 0; }
-.gallery-stage > img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
-.g-nav {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 1.2rem;
-}
-.g-nav:hover { background: var(--gold); color: var(--teal-dark); }
-.g-nav.prev { left: 16px; } .g-nav.next { right: 16px; }
-.g-caption { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; margin: 0; font-size: .9rem; color: #cfd8de; }
-@media (max-width: 767px) {   /* phones: big photo on top, thumbnails in a scrolling strip below */
-  .gallery-body { flex-direction: column-reverse; height: 80vh; }
-  .gallery-thumbs { flex: 0 0 auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid rgba(255,255,255,.1); }
-  .gallery-thumbs button { width: 90px; }
-  .gallery-thumbs img { height: 64px; }
+.tile:hover .tile-inner::after { background: linear-gradient(180deg, rgba(15,30,41,.15) 0%, rgba(15,30,41,.9) 100%); }
+.tile:hover .zoom, .tile:focus-visible .zoom { opacity: 1; transform: scale(1) rotate(0); }
+.tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (hover: none) { .tile .zoom { opacity: 1; transform: none; } }  /* phones: always show the icon */
+@media (max-width: 991px) { .gallery-grid { grid-auto-rows: 180px; } }
+@media (max-width: 767px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
+  .tile-label { font-size: .95rem; left: 12px; bottom: 10px; }
+  .tile .zoom { width: 34px; height: 34px; top: 10px; right: 10px; }
 }
 
-/* STEP 11: Call-to-action band */
-.cta { padding: 70px 0; color: #fff; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
-.cta h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
-.cta p { font-weight: 300; margin-bottom: 25px; }
+/* Gallery pop-up: full screen. Thumbnails on the left, big photo on the right with its name on top (Bootstrap carousel restyled) */
+.gallery-modal { background: var(--ink); color: #fff; border: 0; border-radius: 0; overflow: hidden; }
+.g-close { position: absolute; top: 22px; right: 26px; z-index: 5; width: 22px; height: 22px; opacity: .85; }
+.g-close:hover { opacity: 1; }
+.gallery-body { display: flex; height: 100%; }
+
+/* the thumbnail column (Bootstrap's carousel-indicators, made into a scrolling list) */
+.gallery-thumbs.carousel-indicators {
+  position: static; margin: 0; padding: 18px; flex: 0 0 220px; justify-content: flex-start;
+  display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.gallery-thumbs.carousel-indicators [data-bs-target] {
+  box-sizing: border-box; flex: 0 0 auto; width: 100%; height: auto; margin: 0; padding: 0; text-indent: 0;
+  border: 2px solid transparent; border-radius: 3px; overflow: hidden; background: none; opacity: .45; transition: opacity .3s, border-color .3s;
+}
+.gallery-thumbs.carousel-indicators [data-bs-target]:hover { opacity: .85; }
+.gallery-thumbs.carousel-indicators .active { opacity: 1; border-color: var(--gold); }
+.gallery-thumbs img { display: block; width: 100%; height: 115px; object-fit: cover; }
+
+/* the big photo area: name of the photo on top, photo below at its real sharpness (never stretched) */
+.gallery-stage { position: relative; flex: 1; min-width: 0; padding: 0 24px 24px; }
+.gallery-stage .carousel-inner, .gallery-stage .carousel-item { height: 100%; }
+.g-head { height: 70px; padding-right: 50px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 20px; }
+.g-head h3 { margin: 0; color: var(--gold); font-size: 1.9rem; }
+.g-head span { font-size: .78rem; letter-spacing: 2px; color: #9fb0bb; }
+.gallery-stage .carousel-item img { display: block; width: 100%; height: calc(100% - 90px); object-fit: contain; }
+.gallery-stage .g-nav {
+  top: calc(50% + 45px); bottom: auto; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(15,30,41,.75); border: 1px solid rgba(212,166,74,.5); opacity: 1; font-size: 1.2rem; transition: background .3s, color .3s;
+}
+.gallery-thumbs { scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+.gallery-stage .g-nav:hover { background: var(--gold); color: var(--ink); }
+.gallery-stage .carousel-control-prev { left: 30px; }
+.gallery-stage .carousel-control-next { right: 30px; }
+@media (max-width: 767px) {   /* phones: big photo on top, thumbnails in a sideways-scrolling strip below */
+  .gallery-body { flex-direction: column-reverse; }
+  .g-head h3 { font-size: 1.5rem; }
+  .g-close { top: 24px; right: 18px; }
+  .gallery-thumbs.carousel-indicators { flex: 0 0 auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid rgba(255,255,255,.08); }
+  .gallery-thumbs.carousel-indicators [data-bs-target] { width: 86px; }
+  .gallery-thumbs img { height: 60px; }
+  .gallery-stage { flex: 1; min-height: 0; padding: 0 12px 12px; }
+  .gallery-stage .g-nav { width: 40px; height: 40px; }
+  .gallery-stage .carousel-control-prev { left: 16px; }
+  .gallery-stage .carousel-control-next { right: 16px; }
+}
+
+/* STEP 11: Call-to-action - a white framed box on the same cream page background */
+.cta { padding: 0 0 110px; }
+.cta .container > * { position: relative; }
+.cta .container {
+  background: #fff; border: 1px solid var(--line); padding: 70px 24px; position: relative;
+  box-shadow: 0 20px 50px rgba(15,30,41,.06);
+}
+.cta .container::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(212,166,74,.35); pointer-events: none; }
+.cta h2 { font-size: clamp(2.3rem, 5vw, 3.4rem); margin-bottom: 12px; color: var(--ink); }
+.cta p { margin-bottom: 34px; color: var(--text); font-size: 1.1rem; }
+@media (max-width: 575px) { .cta { padding-bottom: 70px; } .cta .container { width: calc(100% - 24px); } }
 
 /* STEP 12: Contact */
-.contact-box { background: var(--teal); color: #fff; border-radius: 16px; padding: 35px; height: 100%; }
-.contact-box h3 { color: var(--gold); font-size: 1.7rem; margin-bottom: 4px; }
-.contact-box .label { color: var(--gold); font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2px; }
+.contact-box { background: var(--ink); color: #cfd8de; padding: 44px 38px; height: 100%; border-radius: var(--radius); position: relative; overflow: hidden; }
+.contact-box::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border: 1px solid rgba(212,166,74,.3); border-radius: 50%; }
+.contact-box h3 { color: var(--gold); font-size: 2.2rem; margin-bottom: 2px; }
+.contact-box > p { color: #fff; }
+.c-row { display: flex; gap: 16px; margin-bottom: 20px; }
+.c-row > i {
+  flex: 0 0 46px; height: 46px; border: 1px solid rgba(212,166,74,.45); color: var(--gold);
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.c-row p { margin-bottom: 0; }
+.contact-box .label { color: var(--gold); font-size: .72rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2px; }
 .contact-box a { color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 500; }
 .contact-box a:hover { color: var(--gold); }
-.map-wrap { border-radius: 16px; overflow: hidden; height: 100%; min-height: 320px; box-shadow: 0 6px 20px rgba(0,0,0,.1); }
-.map-wrap iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+.map-wrap { overflow: hidden; height: 100%; min-height: 360px; border-radius: var(--radius); box-shadow: 0 20px 45px rgba(15,30,41,.12); }
+.map-wrap iframe { width: 100%; height: 100%; min-height: 360px; border: 0; filter: grayscale(.3); }
 
 /* STEP 13: Footer */
-.site-footer { background: var(--teal-dark); color: #cfd8de; padding: 30px 0; }
-.site-footer a { color: var(--gold); text-decoration: none; }
+.site-footer { background: var(--ink); color: #9fb0bb; padding: 70px 0 26px; font-size: .92rem; }
+.site-footer .navbar-brand { display: inline-flex; }
+.site-footer h4 { color: #fff; font-size: 1.4rem; margin-bottom: 18px; }
+.f-links { list-style: none; padding: 0; margin: 0; }
+.f-links li { margin-bottom: 10px; }
+.f-links i { color: var(--gold); margin-right: 6px; }
+.site-footer a:not(.navbar-brand) { color: #cfd8de; text-decoration: none; transition: color .3s; }
+.site-footer a:not(.navbar-brand):hover { color: var(--gold); }
+.f-bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; }
 
 /* STEP 14: Floating WhatsApp button */
 .wa-float {
@@ -216,8 +414,11 @@ section[id], header[id] { scroll-margin-top: 70px; } /* stops the fixed menu fro
 
 /* STEP 15: Small-screen tweaks (phones) */
 @media (max-width: 575px) {
-  .section { padding: 55px 0; }
+  .section { padding: 70px 0; }
   .hero { text-align: center; }
   .hero .d-flex { justify-content: center; }
+  .hero .eyebrow::before { display: none; }
   .lead-text { margin-left: auto; margin-right: auto; }
+  .hs-item { justify-content: center; text-align: left; }
+  .contact-box { padding: 32px 24px; }
 }
